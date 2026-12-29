@@ -1,4 +1,4 @@
-package io.github.pixelbrooklab.bubblefix;
+package io.github.pixelbrooklab.rebubble;
 
 import android.util.Log;
 
@@ -13,11 +13,11 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  * 经典 Xposed API 82-93 入口（经典 LSPosed v1.9.x、JingMatrix LSPosed 等）。
  */
 public final class LegacyHookEntry implements IXposedHookLoadPackage {
-    private static final String EXTRA_EARLY = "bubblefix_early";
+    private static final String EXTRA_EARLY = "rebubble_early";
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) {
-        if (lpparam == null || !BubbleFixCore.TARGET_PKG.equals(lpparam.packageName)) {
+        if (lpparam == null || !RebubbleCore.TARGET_PKG.equals(lpparam.packageName)) {
             return;
         }
         HookBridge bridge = new HookBridge() {
@@ -63,6 +63,6 @@ public final class LegacyHookEntry implements IXposedHookLoadPackage {
                 Log.println(priority, tag, msg);
             }
         };
-        BubbleFixCore.getInstance().install(lpparam.classLoader, bridge, "legacy-xposed");
+        RebubbleCore.getInstance().install(lpparam.classLoader, bridge, "legacy-xposed");
     }
 }

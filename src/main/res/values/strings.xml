@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BubbleFix</string>
-    <string name="module_desc">修复 Android 13-16 通知气泡在清后台或后台启动受限后点开永久白屏及被连带清除的问题（仅作用于系统界面）</string>
+    <string name="app_name">Rebubble</string>
+    <string name="module_desc">让 Android 13-16 通知气泡在清后台或后台启动受限后依然可正常展开，不再永久白屏或被连带清除（仅作用于系统界面）</string>
 </resources>

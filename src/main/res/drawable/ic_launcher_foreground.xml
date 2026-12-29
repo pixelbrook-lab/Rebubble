@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 后层：失活空壳气泡 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 38.80,49.00 L 45.20,49.00 A 16.80,16.80 0 0,1 62.00,65.80 L 62.00,67.20 A 16.80,16.80 0 0,1 45.20,84.00 L 28.00,84.00 A 6.00,6.00 0 0,1 22.00,78.00 L 22.00,65.80 A 16.80,16.80 0 0,1 38.80,49.00 Z"
+        android:strokeColor="#94A3B8"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.6" />
+    <!-- 瑞士几何负空间切缝 -->
+    <path
+        android:fillColor="#EDF1F7"
+        android:pathData="M 58.16,24.00 L 65.84,24.00 A 20.16,20.16 0 0,1 86.00,44.16 L 86.00,59.00 A 7.00,7.00 0 0,1 79.00,66.00 L 58.16,66.00 A 20.16,20.16 0 0,1 38.00,45.84 L 38.00,44.16 A 20.16,20.16 0 0,1 58.16,24.00 Z"
+        android:strokeColor="#EDF1F7"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.8" />
+    <!-- 前层：跃活的深钴蓝实体气泡 -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M 58.16,24.00 L 65.84,24.00 A 20.16,20.16 0 0,1 86.00,44.16 L 86.00,59.00 A 7.00,7.00 0 0,1 79.00,66.00 L 58.16,66.00 A 20.16,20.16 0 0,1 38.00,45.84 L 38.00,44.16 A 20.16,20.16 0 0,1 58.16,24.00 Z" />
+    <!-- 对话内容双横条 -->
+    <path
+        android:pathData="M 51.5,40.5 L 73.5,40.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.3" />
+    <path
+        android:pathData="M 51.5,49.8 L 66.0,49.8"
+        android:strokeColor="#BFDBFE"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.3" />
+</vector>

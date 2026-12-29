@@ -1,4 +1,4 @@
-package io.github.pixelbrooklab.bubblefix;
+package io.github.pixelbrooklab.rebubble;
 
 import android.app.Notification;
 import android.app.PendingIntent;
@@ -38,20 +38,20 @@ import java.util.concurrent.atomic.AtomicInteger;
  * 3) TaskView.startActivity：统一守门传统气泡栈与 BubbleBar，同步探活死 PI 并在同包安全边界内升级防 BAL 102；
  * 4) NotifPipeline.addCollectionListener：动态捕获 BubblesManager 通知监听器，阻止 force-stop 触发 REASON_PACKAGE_CHANGED(5) 误杀。
  */
-final class BubbleFixCore {
-    static final String TAG = "BubbleFix";
+final class RebubbleCore {
+    static final String TAG = "Rebubble";
     static final String TARGET_PKG = "com.android.systemui";
-    private static final String VERSION = "2.0.0";
+    private static final String VERSION = "1.0.0";
     private static final int DISMISS_INVALID_INTENT = 10;
     private static final int REASON_PACKAGE_CHANGED = 5;
     private static final int PI_FLAGS = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE;
     private static final int MAX_CACHE_SIZE = 128;
 
-    private static final BubbleFixCore INSTANCE = new BubbleFixCore();
+    private static final RebubbleCore INSTANCE = new RebubbleCore();
     private static final Executor DIRECT_EXECUTOR = Runnable::run;
 
     private final AtomicBoolean installed = new AtomicBoolean(false);
-    private final AtomicInteger reqCodeSeq = new AtomicInteger(0x42460001);
+    private final AtomicInteger reqCodeSeq = new AtomicInteger(0x52420001);
     private final ConcurrentHashMap<String, Integer> keyToReqCode = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Intent> keyToIntentCache = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, WeakReference<Object>> keyToBubbleRef = new ConcurrentHashMap<>();
@@ -113,10 +113,10 @@ final class BubbleFixCore {
     private Method mNotifEntryGetSbn;
     private Field fNotifEntrySbn;
 
-    private BubbleFixCore() {
+    private RebubbleCore() {
     }
 
-    static BubbleFixCore getInstance() {
+    static RebubbleCore getInstance() {
         return INSTANCE;
     }
 
@@ -191,7 +191,7 @@ final class BubbleFixCore {
                         return args != null && args.length == 1 && proxy == args[0];
                     }
                     if ("toString".equals(mName)) {
-                        return "BubbleFixNoopCancelListener";
+                        return "RebubbleNoopCancelListener";
                     }
                     return null;
                 });

@@ -1,4 +1,4 @@
-package io.github.pixelbrooklab.bubblefix;
+package io.github.pixelbrooklab.rebubble;
 
 import android.util.Log;
 
@@ -18,7 +18,7 @@ public final class ModernHookEntry extends XposedModule {
 
     @Override
     public void onPackageReady(XposedModuleInterface.PackageReadyParam param) {
-        if (!BubbleFixCore.TARGET_PKG.equals(param.getPackageName())) {
+        if (!RebubbleCore.TARGET_PKG.equals(param.getPackageName())) {
             return;
         }
         HookBridge bridge = new HookBridge() {
@@ -47,6 +47,6 @@ public final class ModernHookEntry extends XposedModule {
                 Log.println(priority, tag, msg);
             }
         };
-        BubbleFixCore.getInstance().install(param.getClassLoader(), bridge, "libxposed");
+        RebubbleCore.getInstance().install(param.getClassLoader(), bridge, "libxposed");
     }
 }

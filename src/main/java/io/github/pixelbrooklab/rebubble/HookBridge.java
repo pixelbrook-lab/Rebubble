@@ -1,4 +1,4 @@
-package io.github.pixelbrooklab.bubblefix;
+package io.github.pixelbrooklab.rebubble;
 
 import java.lang.reflect.Executable;
 

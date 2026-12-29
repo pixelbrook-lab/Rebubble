@@ -2,4 +2,4 @@ minApiVersion=101
 targetApiVersion=102
 staticScope=false
 autoHotReload=false
-description=修复 Android 13-16 通知气泡在清后台或后台启动受限后点开永久白屏及被连带清除的问题
+description=让 Android 13-16 通知气泡在清后台或后台启动受限后依然可正常展开，不再永久白屏或被连带清除

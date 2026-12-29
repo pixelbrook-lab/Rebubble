@@ -11,7 +11,13 @@ ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 : "${LIBXPOSED_API_JAR:?Please set LIBXPOSED_API_JAR to libxposed api-101/102 jar path}"
 
 BUILD_TOOLS_VER="${ANDROID_BUILD_TOOLS:-$(ls -1 "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)}"
-PLATFORM_VER="${ANDROID_PLATFORM:-$(ls -1 "$ANDROID_HOME/platforms" | sort -V | tail -n 1)}"
+if [ -n "${ANDROID_PLATFORM:-}" ]; then
+  PLATFORM_VER="$ANDROID_PLATFORM"
+elif [ -d "$ANDROID_HOME/platforms/android-36" ]; then
+  PLATFORM_VER="android-36"
+else
+  PLATFORM_VER="$(ls -1 "$ANDROID_HOME/platforms" | sort -V | tail -n 1)"
+fi
 BUILD_TOOLS="$ANDROID_HOME/build-tools/$BUILD_TOOLS_VER"
 ANDROID_JAR="$ANDROID_HOME/platforms/$PLATFORM_VER/android.jar"
 
@@ -61,12 +67,12 @@ PY
 
 echo "[6/6] Signing APK..."
 KEYSTORE="${KEYSTORE_PATH:-}"
-KEY_ALIAS="${KEY_ALIAS:-bubblefix}"
+KEY_ALIAS="${KEY_ALIAS:-rebubble}"
 STORE_PASS="${KEYSTORE_PASS:-}"
 KEY_PASS="${KEY_PASS:-$STORE_PASS}"
 
 if [ -z "$KEYSTORE" ]; then
-  KEYSTORE="$BUILD_DIR/debug.jks"
+  KEYSTORE="$BUILD_DIR/debug.p12"
   KEY_ALIAS="androiddebugkey"
   STORE_PASS="android"
   KEY_PASS="android"
@@ -77,7 +83,7 @@ if [ -z "$KEYSTORE" ]; then
     -dname "CN=Android Debug, O=Android, C=US"
 fi
 
-FINAL_APK="$OUT_DIR/${APK_NAME:-BubbleFix-v2.0.0.apk}"
+FINAL_APK="$OUT_DIR/${APK_NAME:-Rebubble-v1.0.0.apk}"
 "$BUILD_TOOLS/apksigner" sign \
   --v2-signing-enabled true \
   --v3-signing-enabled true \

@@ -1,18 +1,28 @@
-# BubbleFix
+<p align="center">
+  <img src="assets/icon.png" alt="Rebubble Icon" width="96" height="96" />
+</p>
 
-一个轻量级 Android Xposed / LSPosed 模块（约 25 KB，无桌面图标、无后台常驻服务、不联网），专门解决 **Android 13–16 上通知气泡展开后变成一片纯白、或者划掉后台后气泡跟着消失** 的问题。
+<h1 align="center">Rebubble</h1>
+
+<p align="center">
+  轻量级 Android 13–16 Xposed / LSPosed 模块，让失活白屏的通知气泡随时点开即活。
+</p>
+
+---
+
+**Rebubble** 体积约 41 KB，无桌面图标、无后台常驻服务、不联网，内置原生纯矢量 Adaptive Icon（支持 Android 13+ 单色主题图标）。它专门解决 **Android 13–16 上通知气泡展开后变成一片纯白、或者划掉后台后气泡跟着消失** 的通病。
 
 ## 为什么需要它
 
 如果你平时用通知气泡回复消息、看对话（例如 Antigravity、Telegram、部分聊天或 AI 助手应用），在 HyperOS、ColorOS、OriginOS、One UI 乃至原生 Android 14–16 上，常会遇到这几种糟心情况：
 
 - **多任务上滑清后台后，气泡彻底白屏**：悬浮球还在，点开顶部图标也都在，但正文区域只剩一块纯白卡片，怎么点、怎么从 `+` 溢出区重新点回都打不开。
-- **应用只是退到后台，没杀进程，点气泡照样白屏**：Android 15/16 收紧了后台弹出限制，某些没有前台界面的应用发出的通知气泡会被系统直接拦截，结果界面不报错也不消失，就卡死在纯白界面。
+- **应用只是退到后台，没杀进程，点气泡照样白屏**：Android 15/16 收紧了后台弹出限制，部分没有前台界面的应用发出的通知气泡会被系统直接拦截，结果界面不报错也不消失，就卡死在纯白界面。
 - **一划后台，正在看的气泡连同 `+` 溢出区里的记录一起没了**：清后台时系统顺手把该应用的通知全部撤销，气泡管理模块直接连坐把气泡一锅端。
 
 ## 装完之后的直观变化
 
-- **清后台不再白屏**：即使你把原应用从多任务卡片划掉强停，桌面悬浮球或 `+` 溢出区里的气泡点开后会自动冷启动原应用并正常加载对应会话。
+- **清后台不再白屏**：即使把原应用从多任务卡片划掉强停，桌面悬浮球或 `+` 溢出区里的气泡点开后会自动冷启动原应用并正常加载对应会话。
 - **不需要为了防白屏把应用加锁或改无限制省电**：照常省电、照常划卡清后台，不影响续航。
 - **多气泡切换不串会话**：同时开多个同一应用的对话气泡，强停后逐个点开依然各自对应原本的对话。
 - **后台未打开过的应用也能正常弹出气泡**：不再被系统后台弹出限制莫名拦成白屏。
@@ -25,16 +35,16 @@
   - 现代框架：Vector、支持 libxposed API 101/102 的新版 LSPosed；
   - 经典框架：支持经典 Xposed API 82–93 的 LSPosed v1.9.x 等。
 - **仅作用于单个系统进程**：只需勾选 **系统界面（`com.android.systemui`）**，不需要勾选其他任何应用。
-- **不会修改应用数据、不影响普通通知**：禁用或卸载模块并重启系统界面（或重启手机）即可 100% 恢复原状。
+- **无损回滚、不影响普通通知**：不会修改任何应用数据；禁用或卸载模块并重启系统界面（或重启手机）即可 100% 恢复原状。
 - **已知边界**：
-  - 仅针对使用 `PendingIntent` 构造的通知气泡生效；原生使用快捷方式 ID（`ShortcutInfo`）构造的气泡本来就不受上述失效问题影响，模块不会干预。
+  - 仅针对使用 `PendingIntent` 构造的通知气泡生效；原生使用快捷方式 ID（`ShortcutInfo`）构造的气泡本身不受上述失效问题影响，模块不会干预。
   - 若某应用的气泡本身需要跨应用拉起其他非公开页面，或携带临时文件 URI 授权，模块会主动放行原逻辑，不越权代启。
 
 ## 安装与使用
 
-1. 从 [Releases](https://github.com/pixelbrook-lab/BubbleFix/releases) 下载最新 `BubbleFix-v*.apk` 并安装。
-   - 若使用 Vector 框架，建议覆盖安装时通过 ADB 执行：`adb install -r --no-incremental BubbleFix-v2.0.0.apk`。
-2. 打开 LSPosed / Vector 管理器，启用 **BubbleFix**，作用域仅勾选 **系统界面（`com.android.systemui`）**。
+1. 从 [Releases](https://github.com/pixelbrook-lab/Rebubble/releases) 下载最新 `Rebubble-v*.apk` 并安装。
+   - 若使用 Vector 框架，建议覆盖安装时通过 ADB 执行：`adb install -r --no-incremental Rebubble-v1.0.0.apk`。
+2. 打开 LSPosed / Vector 管理器，启用 **Rebubble**，作用域仅勾选 **系统界面（`com.android.systemui`）**。
 3. 重启系统界面或重启手机即可生效。
 
 ## 本地自行编译
@@ -47,8 +57,8 @@ $env:JAVA_HOME = 'C:\path\to\jdk-17'
 $env:ANDROID_HOME = 'C:\path\to\android-sdk'
 $env:LIBXPOSED_API_JAR = 'C:\path\to\api-102.0.0-api.jar'
 # 可选：指定自定义签名密钥；不填则自动生成临时调试签名
-# $env:KEYSTORE_PATH = '...\release.jks'
-# $env:KEY_ALIAS = 'bubblefix'
+# $env:KEYSTORE_PATH = '...\release.p12'
+# $env:KEY_ALIAS = 'rebubble'
 # $env:KEYSTORE_PASS = '...'
 .\build.ps1
 ```

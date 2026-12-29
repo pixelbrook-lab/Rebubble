@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="256" height="256">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="108" height="108" rx="26" ry="26"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect width="108" height="108" fill="#EDF1F7"/>
+    <path d="M 38.80,49.00 L 45.20,49.00 A 16.80,16.80 0 0,1 62.00,65.80 L 62.00,67.20 A 16.80,16.80 0 0,1 45.20,84.00 L 28.00,84.00 A 6.00,6.00 0 0,1 22.00,78.00 L 22.00,65.80 A 16.80,16.80 0 0,1 38.80,49.00 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M 58.16,24.00 L 65.84,24.00 A 20.16,20.16 0 0,1 86.00,44.16 L 86.00,59.00 A 7.00,7.00 0 0,1 79.00,66.00 L 58.16,66.00 A 20.16,20.16 0 0,1 38.00,45.84 L 38.00,44.16 A 20.16,20.16 0 0,1 58.16,24.00 Z" fill="#EDF1F7" stroke="#EDF1F7" stroke-width="6.8" stroke-linejoin="round"/>
+    <path d="M 58.16,24.00 L 65.84,24.00 A 20.16,20.16 0 0,1 86.00,44.16 L 86.00,59.00 A 7.00,7.00 0 0,1 79.00,66.00 L 58.16,66.00 A 20.16,20.16 0 0,1 38.00,45.84 L 38.00,44.16 A 20.16,20.16 0 0,1 58.16,24.00 Z" fill="#1D4ED8"/>
+    <line x1="51.5" y1="40.5" x2="73.5" y2="40.5" stroke="#FFFFFF" stroke-width="4.3" stroke-linecap="round"/>
+    <line x1="51.5" y1="49.8" x2="66.0" y2="49.8" stroke="#BFDBFE" stroke-width="4.3" stroke-linecap="round"/>
+  </g>
+</svg>

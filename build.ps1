@@ -9,7 +9,7 @@ $AndroidHome = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID
 $BuildToolsVer = if ($env:ANDROID_BUILD_TOOLS) { $env:ANDROID_BUILD_TOOLS } else {
     (Get-ChildItem (Join-Path $AndroidHome 'build-tools') -Directory | Sort-Object Name -Descending | Select-Object -First 1).Name
 }
-$PlatformVer = if ($env:ANDROID_PLATFORM) { $env:ANDROID_PLATFORM } else {
+$PlatformVer = if ($env:ANDROID_PLATFORM) { $env:ANDROID_PLATFORM } elseif (Test-Path (Join-Path $AndroidHome 'platforms\android-36')) { 'android-36' } else {
     (Get-ChildItem (Join-Path $AndroidHome 'platforms') -Directory | Sort-Object Name -Descending | Select-Object -First 1).Name
 }
 $JdkBin = Join-Path $JavaHome 'bin'
@@ -77,12 +77,12 @@ if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
 
 Write-Host "[6/6] Signing APK..."
 $Keystore = $env:KEYSTORE_PATH
-$KeyAlias = if ($env:KEY_ALIAS) { $env:KEY_ALIAS } else { 'bubblefix' }
+$KeyAlias = if ($env:KEY_ALIAS) { $env:KEY_ALIAS } else { 'rebubble' }
 $StorePass = $env:KEYSTORE_PASS
 $KeyPass = if ($env:KEY_PASS) { $env:KEY_PASS } else { $StorePass }
 
 if (-not $Keystore) {
-    $Keystore = "$BuildDir\debug.jks"
+    $Keystore = "$BuildDir\debug.p12"
     $KeyAlias = 'androiddebugkey'
     $StorePass = 'android'
     $KeyPass = 'android'
@@ -94,7 +94,7 @@ if (-not $Keystore) {
     if ($LASTEXITCODE -ne 0) { throw 'debug keytool failed' }
 }
 
-$ApkName = if ($env:APK_NAME) { $env:APK_NAME } else { 'BubbleFix-v2.0.0.apk' }
+$ApkName = if ($env:APK_NAME) { $env:APK_NAME } else { 'Rebubble-v1.0.0.apk' }
 $FinalApk = Join-Path $OutDir $ApkName
 & "$BuildTools\apksigner.bat" sign `
     --v2-signing-enabled true `
